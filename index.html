@@ -121,10 +121,15 @@ img {
 }
 </style><script role="script" id="twine-user-script" type="text/twine-javascript">Config.passages.transitionOut = null;
 </script><tw-passagedata pid="1" name="Chapter1" tags="" position="650,250" size="100,100">&lt;&lt;masteraudio stop&gt;&gt;
+&lt;&lt;if navigator.userAgent.match(/iPad|iPhone/i)&gt;&gt;
+&lt;&lt;audio &quot;calm&quot; loop play&gt;&gt;
+&lt;&lt;else&gt;&gt;
 &lt;&lt;audio &quot;calm&quot; volume 0.05 loop play&gt;&gt;
-&lt;&lt;timed 2s&gt;&gt;&lt;&lt;audio &quot;calm&quot; volume 0.13&gt;&gt;&lt;&lt;/timed&gt;&gt;
+&lt;&lt;timed 2s&gt;&gt;&lt;&lt;audio &quot;calm&quot; volume 0.15&gt;&gt;&lt;&lt;/timed&gt;&gt;
 &lt;&lt;timed 4s&gt;&gt;&lt;&lt;audio &quot;calm&quot; volume 0.25&gt;&gt;&lt;&lt;/timed&gt;&gt;
 &lt;&lt;timed 6s&gt;&gt;&lt;&lt;audio &quot;calm&quot; volume 0.35&gt;&gt;&lt;&lt;/timed&gt;&gt;
+&lt;&lt;/if&gt;&gt;
+
 
 [img[images/art1.jpg]]
 
@@ -147,6 +152,10 @@ img {
 
 
 &lt;&lt;linkreplace &quot;Натисни сюди, коли почуєш дивний шум за дверима...&quot;&gt;&gt;
+&lt;&lt;if navigator.userAgent.match(/iPad|iPhone/i)&gt;&gt;
+&lt;&lt;audio &quot;calm&quot; stop&gt;&gt;
+&lt;&lt;audio &quot;danger&quot; loop play&gt;&gt;
+&lt;&lt;else&gt;&gt;
 &lt;&lt;audio &quot;calm&quot; fadeout&gt;&gt;
 &lt;&lt;timed 5s&gt;&gt;
 &lt;&lt;audio &quot;calm&quot; stop&gt;&gt;
@@ -155,9 +164,11 @@ img {
 &lt;&lt;timed 7s&gt;&gt;&lt;&lt;audio &quot;danger&quot; volume 0.15&gt;&gt;&lt;&lt;/timed&gt;&gt;
 &lt;&lt;timed 9s&gt;&gt;&lt;&lt;audio &quot;danger&quot; volume 0.25&gt;&gt;&lt;&lt;/timed&gt;&gt;
 &lt;&lt;timed 11s&gt;&gt;&lt;&lt;audio &quot;danger&quot; volume 0.35&gt;&gt;&lt;&lt;/timed&gt;&gt;
+&lt;&lt;/if&gt;&gt;
 
 Текст продовження сцени...
 &lt;&lt;/linkreplace&gt;&gt;
+
 
 
 
