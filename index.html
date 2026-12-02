@@ -120,7 +120,12 @@ img {
     height: auto !important;
 }
 </style><script role="script" id="twine-user-script" type="text/twine-javascript">Config.passages.transitionOut = null;
-</script><tw-passagedata pid="1" name="Chapter1" tags="" position="650,250" size="100,100">&lt;&lt;audio &quot;calm&quot; volume 0.7 loop play&gt;&gt;
+</script><tw-passagedata pid="1" name="Chapter1" tags="" position="650,250" size="100,100">&lt;&lt;masteraudio stop&gt;&gt;
+&lt;&lt;audio &quot;calm&quot; volume 0.05 loop play&gt;&gt;
+&lt;&lt;timed 2s&gt;&gt;&lt;&lt;audio &quot;calm&quot; volume 0.13&gt;&gt;&lt;&lt;/timed&gt;&gt;
+&lt;&lt;timed 4s&gt;&gt;&lt;&lt;audio &quot;calm&quot; volume 0.25&gt;&gt;&lt;&lt;/timed&gt;&gt;
+&lt;&lt;timed 6s&gt;&gt;&lt;&lt;audio &quot;calm&quot; volume 0.35&gt;&gt;&lt;&lt;/timed&gt;&gt;
+
 [img[images/art1.jpg]]
 
 
@@ -142,12 +147,20 @@ img {
 
 
 &lt;&lt;linkreplace &quot;Натисни сюди, коли почуєш дивний шум за дверима...&quot;&gt;&gt;
+&lt;&lt;audio &quot;calm&quot; fadeout&gt;&gt;
+&lt;&lt;timed 5s&gt;&gt;
 &lt;&lt;audio &quot;calm&quot; stop&gt;&gt;
-&lt;&lt;audio &quot;danger&quot; volume 0.7 loop play&gt;&gt;
+&lt;&lt;audio &quot;danger&quot; volume 0.10 loop play&gt;&gt;
+&lt;&lt;/timed&gt;&gt;
+&lt;&lt;timed 7s&gt;&gt;&lt;&lt;audio &quot;danger&quot; volume 0.15&gt;&gt;&lt;&lt;/timed&gt;&gt;
+&lt;&lt;timed 9s&gt;&gt;&lt;&lt;audio &quot;danger&quot; volume 0.25&gt;&gt;&lt;&lt;/timed&gt;&gt;
+&lt;&lt;timed 11s&gt;&gt;&lt;&lt;audio &quot;danger&quot; volume 0.35&gt;&gt;&lt;&lt;/timed&gt;&gt;
 
-
-Атмосфера різко змінилася! Спокійна мелодія затухла, і тепер грає тривожний трек. А текст продовжується прямо під попереднім без перезавантаження сторінки.
+Текст продовження сцени...
 &lt;&lt;/linkreplace&gt;&gt;
+
+
+
 
 [[Перейти до Розділу 2-&gt;Chapter2]]
 
@@ -156,7 +169,25 @@ img {
 </tw-passagedata><tw-passagedata pid="3" name="Chapter2" tags="" position="650,375" size="100,100"></tw-passagedata><tw-passagedata pid="4" name="Start" tags="" position="750,550" size="100,100">!SIGNALIS
 Назва вашого фанфіку
 
-[[ПОЧАТИ ЧИТАННЯ (зі звуком)-&gt;Chapter1]]
+[[ПОЧАТИ ЧИТАННЯ (зі звуком)-&gt;Intro]]
+&lt;&lt;masteraudio stop&gt;&gt;
+</tw-passagedata><tw-passagedata pid="5" name="Intro" tags="" position="875,475" size="100,100">&lt;&lt;masteraudio stop&gt;&gt;
+&lt;div style=&quot;text-align: center;&quot;&gt;
+&lt;video id=&quot;intro-vid&quot; src=&quot;video/intro.mp4&quot; playsinline webkit-playsinline controls autoplay style=&quot;width: 100%; max-width: 800px; border-radius: 6px; background: #000;&quot;&gt;&lt;/video&gt;
+&lt;br&gt;&lt;br&gt;
+[[Пропустити вступ &gt;&gt;-&gt;Chapter1]]
+&lt;/div&gt;
+
+&lt;&lt;script&gt;&gt;
+setTimeout(function() {
+    var v = document.getElementById(&quot;intro-vid&quot;);
+    if (v) {
+        v.onended = function() {
+            Engine.play(&quot;Chapter1&quot;);
+        };
+    }
+}, 500);
+&lt;&lt;/script&gt;&gt;
 </tw-passagedata></tw-storydata>
 	<script id="script-sugarcube" type="text/javascript">
 	/*! SugarCube JS */
