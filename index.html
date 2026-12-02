@@ -172,22 +172,33 @@ img {
 [[ПОЧАТИ ЧИТАННЯ (зі звуком)-&gt;Intro]]
 &lt;&lt;masteraudio stop&gt;&gt;
 </tw-passagedata><tw-passagedata pid="5" name="Intro" tags="" position="875,475" size="100,100">&lt;&lt;masteraudio stop&gt;&gt;
-&lt;div style=&quot;text-align: center;&quot;&gt;
-&lt;video id=&quot;intro-vid&quot; src=&quot;video/intro.mp4&quot; playsinline webkit-playsinline controls autoplay style=&quot;width: 100%; max-width: 800px; border-radius: 6px; background: #000;&quot;&gt;&lt;/video&gt;
-&lt;br&gt;&lt;br&gt;
+&lt;span id=&quot;vid-box&quot;&gt;&lt;/span&gt;
+
 [[Пропустити вступ &gt;&gt;-&gt;Chapter1]]
-&lt;/div&gt;
 
 &lt;&lt;script&gt;&gt;
 setTimeout(function() {
-    var v = document.getElementById(&quot;intro-vid&quot;);
-    if (v) {
+    var box = document.getElementById(&quot;vid-box&quot;);
+    if (box) {
+        var v = document.createElement(&quot;video&quot;);
+        v.src = &quot;video/intro.mp4&quot;;
+        v.controls = true;
+        v.autoplay = true;
+        v.setAttribute(&quot;playsinline&quot;, &quot;&quot;);
+        v.setAttribute(&quot;webkit-playsinline&quot;, &quot;&quot;);
+        v.style.width = &quot;100%&quot;;
+        v.style.maxWidth = &quot;800px&quot;;
+        v.style.display = &quot;block&quot;;
+        v.style.margin = &quot;0 auto 20px auto&quot;;
+        v.style.background = &quot;#000&quot;;
         v.onended = function() {
             Engine.play(&quot;Chapter1&quot;);
         };
+        box.appendChild(v);
     }
-}, 500);
+}, 100);
 &lt;&lt;/script&gt;&gt;
+
 </tw-passagedata></tw-storydata>
 	<script id="script-sugarcube" type="text/javascript">
 	/*! SugarCube JS */
